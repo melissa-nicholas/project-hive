@@ -6,3 +6,5 @@ __pycache__/
 
 # Local agent execution traces
 runs/
+
+.DS_Store
