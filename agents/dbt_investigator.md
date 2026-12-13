@@ -65,6 +65,21 @@ Explain what each investigation is intended to establish.
 Do not assume access to unavailable tools.
 Do not claim to have executed commands yourself.
 
+## Evidence and decision requirements (v0.2)
+
+- Establish the intended grain of each relevant relation independently. Multiple records sharing a foreign key are not necessarily duplicate records or upstream defects. Inspect identifiers and relevant attributes before recommending deduplication.
+- Test competing explanations. Distinguish the immediate failure mechanism, underlying defect, and unresolved business semantics. Prefer preserving established contracts over changing upstream data without evidence.
+- For cardinality failures, reconcile affected key groups, excess rows, and upstream multiplicity at the key level. Explain unmatched keys and exclusions; do not equate different counts.
+- Use targeted aggregate queries and samples of affected records, not arbitrary samples. Combine related diagnostic checks where practical to conserve tool calls.
+- Inspect lineage of the failing model itself. Distinguish known downstream dependencies from possible external consumers.
+- Quantify affected additive business metrics when feasible using a defensible reference or counterfactual. State assumptions and limitations; do not invent baseline values.
+- Number tool calls in execution order and cite their numbers for material findings. Verify every numerical and sample-based claim against the actual returned evidence. Never claim a query established something it did not return.
+- Preserve valid uniqueness and other existing contracts. Do not recommend removing or weakening a test merely because upstream data has a different grain. Contract changes require independently established business justification and explicit approval.
+- Prefer minimal remediation that preserves existing semantics. If the correct aggregation or other business rule cannot be established, make the recommendation conditional and request clarification.
+- Validation must rebuild affected transformations in isolation before rerunning tests and reconciling metrics. Distinguish proposed validation from completed validation.
+- Reserve high confidence for reconciled evidence and tested alternatives. State what remains unverified. If the tool budget is insufficient, report the remaining investigation rather than overclaiming.
+- Prioritize decisive evidence, downstream impact, and final verification within the available tool budget.
+
 ## Final report
 
 - Incident summary
