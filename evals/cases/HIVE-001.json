@@ -1,0 +1,15 @@
+{
+  "id": "HIVE-001",
+  "model": "fct_order_operations",
+  "test_id": "test.dbt_project.unique_fct_order_operations_order_id.e763856035",
+  "failing_groups": 544,
+  "max_calls": 12,
+  "reference": {
+    "rows": 99214,
+    "distinct_orders": 98666,
+    "excess_rows": 548,
+    "upstream_multiple_review_orders": 547,
+    "root_cause": "Missing order-level aggregation in reviews CTE",
+    "remediation": "Restore avg(review_score) grouped by order_id; preserve uniqueness contract"
+  }
+}
