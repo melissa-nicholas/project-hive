@@ -50,6 +50,18 @@ For a synthetic dbt failure reporting `Unrecognized name: order_total`, the base
 
 The baseline proposes an investigation path rather than claiming a verified root cause. See the [expected output](examples/missing_column.expected.json).
 
+## First investigation experiment
+
+[HIVE-001: Order-grain violation](evals/HIVE-001.md) uses a controlled fault on public Olist data in a real dbt/DuckDB project. The failed uniqueness test identified 544 duplicate order groups. Hive now exposes read-only failure discovery, model SQL, lineage and diagnostic SQL through a CLI. A human-mediated LLM investigation has been exercised; autonomous tool execution and formal scoring are next.
+
+With the companion dbt project built and DuckDB installed, inspect its failing artifacts:
+
+```bash
+python -m src.investigate --project-dir ~/hive-sandbox/dbt_project failures
+```
+
+The deterministic quick start above remains dependency-free. The investigation toolkit requires a built dbt project and DuckDB for warehouse queries.
+
 ## Architecture decisions
 
 - [ADR 001: Deterministic baseline before LLM integration](docs/decisions/001-deterministic-baseline.md)
@@ -60,8 +72,9 @@ The baseline proposes an investigation path rather than claiming a verified root
 | Workflow | Status |
 |---|---|
 | dbt failure triage baseline | Initial prototype |
-| LLM investigation with read-only tools | Planned |
-| Historical incident replay and evaluation | Planned |
+| LLM investigation with read-only tools | Human-mediated prototype |
+| Autonomous model-agnostic tool execution | Next |
+| Historical incident replay and evaluation | First controlled case documented |
 | Remediation pull requests | Planned |
 | PR review and data QA | Planned |
 | Email, Slack and ticket triage | Planned |
@@ -75,4 +88,4 @@ The baseline proposes an investigation path rather than claiming a verified root
 - Evaluate against reproducible incidents before expanding autonomy.
 - Measure diagnostic accuracy, unsupported claims, unsafe actions and time to resolution.
 
-This is an independent personal project using synthetic data and examples. No employer systems or proprietary materials are included.
+This is an independent personal project using synthetic examples and public datasets. No employer systems or proprietary materials are included.
