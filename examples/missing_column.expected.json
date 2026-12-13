@@ -1,0 +1,13 @@
+{
+  "model": "stg_orders",
+  "evidence": [
+    "Unrecognized name: order_total"
+  ],
+  "hypothesis": "Possible column reference or schema mismatch",
+  "confidence": "unverified",
+  "next_steps": [
+    "Inspect model SQL and upstream schema",
+    "Validate proposed change in development"
+  ],
+  "requires_human_approval": true
+}
