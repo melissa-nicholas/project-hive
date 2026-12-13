@@ -1,5 +1,7 @@
 # 🐝 Project Hive
 
+[![CI](https://github.com/melissa-nicholas/project-hive/actions/workflows/ci.yml/badge.svg)](https://github.com/melissa-nicholas/project-hive/actions/workflows/ci.yml)
+
 Purpose-built AI agents for analytics engineering.
 
 Project Hive explores how agentic workflows can reduce operational toil in data teams, freeing engineers to focus on strategic analysis, reliable data architecture, and business problems.
@@ -27,6 +29,31 @@ Requires Python 3.10+; no external dependencies or credentials.
 python -m src.triage examples/missing_column.json
 python -m unittest discover -s tests -v
 ```
+
+## Example triage result
+
+For a synthetic dbt failure reporting `Unrecognized name: order_total`, the baseline returns:
+
+```json
+{
+  "model": "stg_orders",
+  "evidence": ["Unrecognized name: order_total"],
+  "hypothesis": "Possible column reference or schema mismatch",
+  "confidence": "unverified",
+  "next_steps": [
+    "Inspect model SQL and upstream schema",
+    "Validate proposed change in development"
+  ],
+  "requires_human_approval": true
+}
+```
+
+The baseline proposes an investigation path rather than claiming a verified root cause. See the [expected output](examples/missing_column.expected.json).
+
+## Architecture decisions
+
+- [ADR 001: Deterministic baseline before LLM integration](docs/decisions/001-deterministic-baseline.md)
+- [ADR 002: Separate investigation from write authority](docs/decisions/002-human-approval.md)
 
 ## Roadmap
 
