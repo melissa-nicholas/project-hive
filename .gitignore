@@ -3,3 +3,8 @@ __pycache__/
 .env
 .env.*
 .venv/
+
+# Local agent execution traces
+runs/
+
+.DS_Store

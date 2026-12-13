@@ -62,6 +62,17 @@ python -m src.investigate --project-dir ~/hive-sandbox/dbt_project failures
 
 The deterministic quick start above remains dependency-free. The investigation toolkit requires a built dbt project and DuckDB for warehouse queries.
 
+## Autonomous investigator (experimental)
+
+Install `requirements-agent.txt` in a compatible Python environment, set `GROQ_API_KEY` securely in your shell, and run against the public-data sandbox:
+
+```bash
+python -m pip install -r requirements-agent.txt
+python -m src.agent --project-dir ~/hive-sandbox/dbt_project
+```
+
+The agent selects read-only tools automatically and saves Markdown and JSON evidence locally in `runs/`. Default model: `openai/gpt-oss-120b`; default tool budget: 12. The [first autonomous baseline](evals/HIVE-001-v0.1.md) completed 10 tool calls without human intervention but exposed reasoning and evidence-grounding weaknesses. Do not use with confidential data or grant write access. API failures and resource limits require further hardening.
+
 ## Architecture decisions
 
 - [ADR 001: Deterministic baseline before LLM integration](docs/decisions/001-deterministic-baseline.md)
@@ -73,7 +84,8 @@ The deterministic quick start above remains dependency-free. The investigation t
 |---|---|
 | dbt failure triage baseline | Initial prototype |
 | LLM investigation with read-only tools | Human-mediated prototype |
-| Autonomous model-agnostic tool execution | Next |
+| Autonomous tool execution | Groq prototype exercised |
+| Repeatable evaluation harness | Next |
 | Historical incident replay and evaluation | First controlled case documented |
 | Remediation pull requests | Planned |
 | PR review and data QA | Planned |
